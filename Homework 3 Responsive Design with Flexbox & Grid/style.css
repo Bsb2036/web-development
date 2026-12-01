@@ -1,16 +1,27 @@
 :root {
     color-scheme: light;
     font-family: "DM Sans", Arial, sans-serif;
-    color: #493421;
-    background: #d8b687;
+    color: var(--espresso);
+    background: var(--page-base);
     font-synthesis: none;
+    --page-base: #d8b687;
     --cardboard: #c99b68;
     --cardboard-light: #e6c99e;
+    --cardboard-dark: #b98754;
+    --cardboard-grain: #8b60301a;
     --bubble: #e7f8fc;
     --bubble-blue: #a9deeb;
     --espresso: #493421;
-    --muted: #705b45;
-    --blue: #277f98;
+    --body-text: #382716;
+    --muted: #21170d;
+    --blue: #176a80;
+    --blue-dark: #12566a;
+    --focus: #21170d;
+    --gold-light: #fff7db;
+    --gold: #ffdb67;
+    --gold-dark: #d99523;
+    --gold-border: #ffe17a;
+    --gold-line: #edbd43;
 }
 
 * {
@@ -23,8 +34,8 @@ body {
     margin: 0;
     overflow-wrap: anywhere;
     background:
-        repeating-linear-gradient(3deg, transparent 0 7px, #8b60301a 8px 9px, transparent 10px 17px),
-        linear-gradient(135deg, var(--cardboard-light), var(--cardboard) 58%, #b98754);
+        repeating-linear-gradient(3deg, transparent 0 7px, var(--cardboard-grain) 8px 9px, transparent 10px 17px),
+        linear-gradient(135deg, var(--cardboard-light), var(--cardboard) 58%, var(--cardboard-dark));
     background-size: 100% 18px, auto;
 }
 
@@ -44,7 +55,7 @@ body {
 }
 
 .brand {
-    color: #176a80;
+    color: var(--muted);
     font-size: clamp(18px, 2.5vw, 24px);
     font-weight: 700;
     text-decoration: none;
@@ -101,7 +112,7 @@ nav a:focus-visible {
     border-radius: 24px;
     background:
         radial-gradient(circle, #ffffffb8 0 4px, #a9deeb33 5px, transparent 7px) 0 0 / 24px 24px,
-        #e7f8fceF;
+        var(--bubble);
     box-shadow: 0 8px 24px #49342133;
 }
 
@@ -123,6 +134,47 @@ nav a:focus-visible {
     position: relative;
 }
 
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-button {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 2px solid var(--blue);
+    border-radius: 24px;
+    background: var(--bubble);
+    color: var(--espresso);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.filter-button[aria-pressed="true"] {
+    background: var(--blue);
+    color: var(--bubble);
+}
+
+.filter-button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.filter-status {
+    margin: 0;
+    color: var(--body-text);
+}
+
 .project-image {
     display: block;
     width: 100%;
@@ -138,7 +190,7 @@ nav a:focus-visible {
 
 .eyebrow {
     margin-top: 0;
-    color: #176a80;
+    color: var(--blue);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -158,7 +210,7 @@ h1 {
 
 h2,
 h3 {
-    color: #176a80;
+    color: var(--blue);
 }
 
 .projects-grid article h2 {
@@ -187,6 +239,170 @@ p {
     max-width: 60ch;
 }
 
+.song-player {
+    width: min(100%, 360px);
+    margin-top: 16px;
+}
+
+.song-title {
+    margin-bottom: 8px;
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+.song-player audio {
+    display: block;
+    width: 100%;
+}
+
+.song-status {
+    min-height: 1.65em;
+    margin: 8px 0 0;
+    color: var(--body-text);
+    font-size: 14px;
+}
+
+.weather-card h2 {
+    margin-top: 0;
+}
+
+.weather-button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid var(--blue);
+    border-radius: 24px;
+    background: var(--blue);
+    color: var(--bubble);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.weather-button:hover {
+    background: var(--blue-dark);
+}
+
+.weather-button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.weather-button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.weather-status {
+    min-height: 1.65em;
+    margin: 12px 0;
+    color: var(--body-text);
+}
+
+.weather-attribution {
+    margin: 0;
+    color: var(--body-text);
+    font-size: 14px;
+}
+
+.weather-attribution a {
+    color: var(--blue-dark);
+    font-weight: 700;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+}
+
+.weather-details[hidden] {
+    display: none;
+}
+
+.weather-details div {
+    padding: 12px;
+    border: 1px solid var(--cardboard-light);
+    border-radius: 12px;
+    background: #ffffff80;
+}
+
+.weather-details dt {
+    color: var(--body-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.weather-details dd {
+    margin: 4px 0 0;
+    color: var(--espresso);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.news-card h2 {
+    margin-top: 0;
+}
+
+.news-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.news-field {
+    display: grid;
+    flex: 1 1 220px;
+    gap: 6px;
+}
+
+.news-field label {
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+.news-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 2px solid var(--cardboard);
+    border-radius: 10px;
+    background: var(--bubble);
+    color: var(--espresso);
+    font: inherit;
+}
+
+.news-field input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.news-status {
+    min-height: 1.65em;
+    margin: 12px 0;
+    color: var(--body-text);
+}
+
+.news-link-container {
+    margin: 12px 0 0;
+}
+
+.news-link-container[hidden] {
+    display: none;
+}
+
+.news-link-container a {
+    color: var(--blue-dark);
+    font-weight: 700;
+}
+
+.news-link-container a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
 .action-link {
     display: inline-block;
     max-width: 100%;
@@ -203,7 +419,96 @@ p {
 
 .action-link:hover,
 .action-link:focus-visible {
-    background: #176a80;
+    background: var(--blue);
+}
+
+.contact-form {
+    margin-top: 20px;
+}
+
+.contact-form fieldset {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    border: 2px solid var(--cardboard-light);
+    border-radius: 16px;
+}
+
+.contact-form legend {
+    padding-inline: 8px;
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+.form-field {
+    display: grid;
+    gap: 6px;
+}
+
+.form-field label {
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 2px solid var(--cardboard);
+    border-radius: 10px;
+    background: var(--bubble);
+    color: var(--espresso);
+    font: inherit;
+}
+
+.form-field textarea {
+    min-height: 132px;
+    resize: vertical;
+}
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible,
+.form-submit:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.form-field input[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+    border-color: #8f1d14;
+}
+
+.field-hint,
+.field-error {
+    line-height: 1.45;
+}
+
+.field-hint {
+    color: var(--body-text);
+}
+
+.field-error,
+.form-error-summary {
+    color: #8f1d14;
+    font-weight: 700;
+}
+
+.form-error-summary {
+    margin: 0 0 16px;
+}
+
+.form-submit {
+    margin-top: 16px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.form-status {
+    min-height: 1.65em;
+    margin-bottom: 0;
 }
 
 .highlight-card {

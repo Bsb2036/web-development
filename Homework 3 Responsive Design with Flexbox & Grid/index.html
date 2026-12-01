@@ -12,12 +12,12 @@
 <body>
 
     <header class="site-header">
-        <a class="brand" href="index.html">Brian's Portfolio</a>
-        <nav>
+        <span class="brand">Brian's Portfolio</span>
+        <nav aria-label="Portfolio">
             <ul>
-                <li><a href="index.html"><strong>Home</strong></a></li>
+                <li><a href="https://bsb2036.github.io/web-development/Homework%203%20Responsive%20Design%20with%20Flexbox%20%26%20Grid/index.html" aria-current="page"><strong>Home</strong></a></li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">About &amp; Contact</a></li>
+                <li><a href="https://bsb2036.github.io/web-development/Homework%203%20Responsive%20Design%20with%20Flexbox%20%26%20Grid/contact.html#contact-form">Contact Me</a></li>
             </ul>
         </nav>
     </header>
@@ -28,7 +28,14 @@
                 <p class="eyebrow">WELCOME</p>
                 <h1>Welcome to Brian's Portfolio</h1>
                 <p>This is the central hub showcasing my technical work, skills, and background. Explore the links above to see my featured projects or get in touch.</p>
-                <a class="action-link" href="projects.html">Explore my work <span>&rarr; Opens the Projects page</span></a>
+                <div class="song-player">
+                    <p class="song-title">A little teapot</p>
+                    <audio id="teapot-song" controls autoplay preload="auto" aria-label="I'm a Little Teapot">
+                        <source src="im-a-little-teapot.mp3" type="audio/mpeg">
+                        Your browser does not support audio playback.
+                    </audio>
+                    <p class="song-status" id="song-status" role="status" aria-live="polite"></p>
+                </div>
             </section>
 
             <section class="content-card highlight-card">
@@ -37,6 +44,50 @@
                 <h3>Back in school</h3>
                 <p>Returned to school and not screwing up to badly I Hope</p>
             </section>
+
+            <section class="content-card weather-card wide-card" aria-labelledby="local-weather-title" aria-busy="false">
+                <p class="eyebrow">LOCAL WEATHER</p>
+                <h2 id="local-weather-title">Weather near you</h2>
+                <p>Check current conditions using your device location. When you select the button, your location is sent to Open-Meteo to get the forecast.</p>
+                <button class="weather-button" id="weather-button" type="button">Get local weather</button>
+                <p class="weather-status" id="weather-status" role="status" aria-live="polite">Select the button to check your local forecast.</p>
+                <p class="weather-attribution">Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+                <dl class="weather-details" id="weather-details" hidden>
+                    <div>
+                        <dt>Conditions</dt>
+                        <dd id="weather-condition"></dd>
+                    </div>
+                    <div>
+                        <dt>Temperature</dt>
+                        <dd id="weather-temperature"></dd>
+                    </div>
+                    <div>
+                        <dt>Feels like</dt>
+                        <dd id="weather-apparent"></dd>
+                    </div>
+                    <div>
+                        <dt>Wind</dt>
+                        <dd id="weather-wind"></dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="content-card news-card wide-card" aria-labelledby="local-news-title" aria-busy="false">
+                <p class="eyebrow">LOCAL NEWS</p>
+                <h2 id="local-news-title">News near you</h2>
+                <p id="local-news-help">Enter a city to create a Google News search for local headlines.</p>
+                <form class="news-form" id="local-news-form">
+                    <div class="news-field">
+                        <label for="news-city">City</label>
+                        <input id="news-city" name="city" type="search" maxlength="80" autocomplete="address-level2" placeholder="For example, Boston" aria-describedby="local-news-help" required>
+                    </div>
+                    <button class="weather-button" type="submit">Create Google News link</button>
+                </form>
+                <p class="news-status" id="news-status" role="status" aria-live="polite">Enter a city to create your local news link.</p>
+                <p class="news-link-container" id="news-link-container" hidden>
+                    <a id="local-news-link" target="_blank" rel="noopener noreferrer"></a>
+                </p>
+            </section>
         </div>
     </main>
 
@@ -44,5 +95,8 @@
         <p>&copy; 2026 Brian's Project. Made with Stuborness and Caffeine.</p>
     </footer>
 
+    <script src="main-page-audio.js" defer></script>
+    <script src="local-weather.js" defer></script>
+    <script src="local-news.js?v=google-news-link" defer></script>
 </body>
 </html>
