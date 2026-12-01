@@ -56,6 +56,13 @@
                     </div>
 
                     <div class="form-field">
+                        <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+                        <input id="contact-subject" name="subject" type="text" maxlength="120" required aria-describedby="contact-subject-hint contact-subject-error">
+                        <small class="field-hint" id="contact-subject-hint">Add a short subject for your message.</small>
+                        <small class="field-error" id="contact-subject-error" aria-live="polite" aria-atomic="true" hidden></small>
+                    </div>
+
+                    <div class="form-field">
                         <label for="contact-message">Message <span aria-hidden="true">*</span></label>
                         <textarea id="contact-message" name="message" rows="5" required aria-describedby="contact-message-hint contact-message-error"></textarea>
                         <small class="field-hint" id="contact-message-hint">Please include a short message.</small>

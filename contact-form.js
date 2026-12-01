@@ -7,6 +7,7 @@ if (form) {
     const messages = {
         "contact-name": "Please enter your name.",
         "contact-email": "Please enter your email address.",
+        "contact-subject": "Please enter a subject.",
         "contact-message": "Please enter a message."
     };
 
@@ -69,9 +70,9 @@ if (form) {
         status.textContent = "Opening your email app with your message.";
 
         const data = new FormData(form);
-        const subject = encodeURIComponent(`Portfolio message from ${data.get("name")}`);
+        const subject = encodeURIComponent(`${data.get("subject")} - message from ${data.get("name")}`);
         const body = encodeURIComponent(
-            `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`
+            `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nSubject: ${data.get("subject")}\n\n${data.get("message")}`
         );
 
         window.location.href = `mailto:bbono@my.campus.edu?subject=${subject}&body=${body}`;
