@@ -30,10 +30,11 @@
                 <p>This is the central hub showcasing my technical work, skills, and background. Explore the links above to see my featured projects or get in touch.</p>
                 <div class="song-player">
                     <p class="song-title">A little teapot</p>
-                    <audio id="teapot-song" controls autoplay preload="auto" aria-label="I'm a Little Teapot">
+                    <audio id="teapot-song" controls autoplay preload="auto" aria-label="I'm a Little Teapot" aria-describedby="teapot-audio-description">
                         <source src="im-a-little-teapot.mp3" type="audio/mpeg">
                         Your browser does not support audio playback.
                     </audio>
+                    <p class="song-transcript" id="teapot-audio-description"><strong>Audio description:</strong> A singer playfully describes a small teapot, its handle and spout, and tipping to pour. The second verse repeats the teapot's pouring actions.</p>
                     <p class="song-status" id="song-status" role="status" aria-live="polite"></p>
                 </div>
             </section>

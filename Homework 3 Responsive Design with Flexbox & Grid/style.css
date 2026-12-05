@@ -255,6 +255,16 @@ p {
     width: 100%;
 }
 
+.song-transcript {
+    margin: 10px 0 0;
+    color: var(--body-text);
+    font-size: 14px;
+}
+
+.song-transcript strong {
+    color: var(--espresso);
+}
+
 .song-status {
     min-height: 1.65em;
     margin: 8px 0 0;
