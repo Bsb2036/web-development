@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d8b687">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <title>Campus Online | Brian's Portfolio</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <a class="brand" href="https://bsb2036.github.io/web-development/Homework%203%20Responsive%20Design%20with%20Flexbox%20%26%20Grid/index.html">Brian's Portfolio</a>
+      <nav aria-label="Portfolio">
+        <ul>
+          <li><a href="https://bsb2036.github.io/web-development/Homework%203%20Responsive%20Design%20with%20Flexbox%20%26%20Grid/index.html">Home</a></li>
+          <li><a href="https://bsb2036.github.io/web-development/Homework%203%20Responsive%20Design%20with%20Flexbox%20%26%20Grid/projects.html">Projects</a></li>
+          <li><a href="https://bsb2036.github.io/web-development/Homework%203%20Responsive%20Design%20with%20Flexbox%20%26%20Grid/contact.html#contact-form">Contact Me</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="page-shell">
+      <div class="page-grid">
+        <section class="content-card hero-card wide-card" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow">WEB DEVELOPMENT PROJECT</p>
+            <h1 id="page-title">Campus Online</h1>
+            <p>A sample assignment hub for practicing HTML, CSS, and JavaScript. Browse a topic, search the briefs, and choose a challenge.</p>
+            <a class="action-link" href="#assignments">Explore the assignments <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="course-art" aria-hidden="true">
+            <div class="art-window">
+              <div class="art-dots"><i></i><i></i><i></i></div>
+              <div class="art-code"><span>&lt;learn&gt;</span><b>build.</b><b>experiment.</b><b>repeat.</b><span>&lt;/learn&gt;</span></div>
+            </div>
+            <span class="art-label">MADE FOR YOUR NEXT CHAPTER</span>
+          </div>
+        </section>
+
+        <p class="sample-notice wide-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>
+          <span><strong>Sample assignment collection.</strong> These are practice briefs, not an official Campus Online syllabus.</span>
+        </p>
+
+        <section id="assignments" class="content-card wide-card" aria-labelledby="assignments-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PICK A CHALLENGE</p>
+              <h2 id="assignments-title">Sample assignments <span class="total-count">9</span></h2>
+              <p>Choose a topic. Open a brief. Start creating.</p>
+            </div>
+            <span class="collection-label">HTML · CSS · JavaScript</span>
+          </div>
+
+          <div class="toolbar">
+            <div class="topic-filters" role="group" aria-label="Filter assignments by topic">
+              <button type="button" class="filter-button" data-topic="all" aria-pressed="true" aria-controls="assignment-list">All assignments <span>9</span></button>
+              <button type="button" class="filter-button" data-topic="HTML" aria-pressed="false" aria-controls="assignment-list">HTML <span>3</span></button>
+              <button type="button" class="filter-button" data-topic="CSS" aria-pressed="false" aria-controls="assignment-list">CSS <span>3</span></button>
+              <button type="button" class="filter-button" data-topic="JavaScript" aria-pressed="false" aria-controls="assignment-list">JavaScript <span>3</span></button>
+            </div>
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+              <span class="visually-hidden">Search assignments</span>
+              <input type="search" id="assignment-search" aria-controls="assignment-list" placeholder="Search assignments..." autocomplete="off">
+            </label>
+          </div>
+
+          <div class="list-heading">
+            <span id="results-count" role="status" aria-live="polite" aria-atomic="true">9 assignments</span>
+            <span>Suggested learning order</span>
+          </div>
+          <div class="assignment-list" id="assignment-list"></div>
+          <div class="empty-state" hidden>
+            <h3>No assignments found</h3>
+            <p>Try another keyword or explore all topics.</p>
+            <button type="button" class="filter-button" id="clear-filters">Clear search and filters</button>
+          </div>
+          <noscript><p class="noscript-note">Enable JavaScript to view and search the nine sample assignment briefs.</p></noscript>
+        </section>
+
+        <section class="content-card study-guide wide-card" id="study-guide" aria-labelledby="guide-title">
+          <div>
+            <p class="eyebrow">A SIMPLE WORKFLOW</p>
+            <h2 id="guide-title">Make it. Test it. Make it better.</h2>
+            <p>Start with HTML structure, add CSS styling, then bring your page to life with JavaScript. Test each project on a narrow screen and with only your keyboard.</p>
+          </div>
+          <a class="action-link" href="#assignments">Back to assignments <span aria-hidden="true">&uarr;</span></a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Campus Online sample workspace · Built as a web development project.</p>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
