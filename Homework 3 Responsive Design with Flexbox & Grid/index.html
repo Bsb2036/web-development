@@ -59,6 +59,60 @@
                 <p>Returned to school and not screwing up to badly I Hope</p>
             </section>
 
+            <section class="content-card wide-card video-comments-card" aria-labelledby="video-comments-title">
+                <p class="eyebrow">SHARE YOUR THOUGHTS</p>
+                <h2 id="video-comments-title">Comment on the video</h2>
+                <p>Leave a comment and rate it with one to five teapots.</p>
+                <form class="comment-form" id="video-comment-form">
+                    <div class="comment-name-field">
+                        <label for="comment-name">Name <span>(optional)</span></label>
+                        <input id="comment-name" name="name" type="text" maxlength="60" autocomplete="nickname" placeholder="Anonymous">
+                    </div>
+                    <fieldset class="teapot-rating-fieldset">
+                        <legend>Video rating <span>(required)</span></legend>
+                        <div class="teapot-rating">
+                            <label class="teapot-rating-option">
+                                <input type="radio" name="rating" value="1" required>
+                                <span class="teapot-rating-icon" aria-hidden="true">🫖</span>
+                                <span class="sr-only">1 teapot</span>
+                            </label>
+                            <label class="teapot-rating-option">
+                                <input type="radio" name="rating" value="2">
+                                <span class="teapot-rating-icon" aria-hidden="true">🫖</span>
+                                <span class="sr-only">2 teapots</span>
+                            </label>
+                            <label class="teapot-rating-option">
+                                <input type="radio" name="rating" value="3">
+                                <span class="teapot-rating-icon" aria-hidden="true">🫖</span>
+                                <span class="sr-only">3 teapots</span>
+                            </label>
+                            <label class="teapot-rating-option">
+                                <input type="radio" name="rating" value="4">
+                                <span class="teapot-rating-icon" aria-hidden="true">🫖</span>
+                                <span class="sr-only">4 teapots</span>
+                            </label>
+                            <label class="teapot-rating-option">
+                                <input type="radio" name="rating" value="5">
+                                <span class="teapot-rating-icon" aria-hidden="true">🫖</span>
+                                <span class="sr-only">5 teapots</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div class="comment-text-field">
+                        <label for="comment-text">Comment</label>
+                        <textarea id="comment-text" name="comment" rows="4" maxlength="500" required placeholder="What did you think of the video?"></textarea>
+                    </div>
+                    <button class="weather-button" type="submit">Post comment</button>
+                    <p class="comment-form-status" id="comment-form-status" role="status" aria-live="polite"></p>
+                </form>
+                <p class="comment-storage-note">Comments are saved only in this browser on this device; other visitors won't see them.</p>
+                <div class="video-comments-list" aria-labelledby="comments-list-title">
+                    <h3 id="comments-list-title">Comments</h3>
+                    <p id="comments-empty">No comments yet. Be the first to share one.</p>
+                    <ol id="video-comments-list" aria-live="polite" aria-relevant="additions"></ol>
+                </div>
+            </section>
+
             <section class="content-card weather-card wide-card" aria-labelledby="local-weather-title" aria-busy="false">
                 <p class="eyebrow">LOCAL WEATHER</p>
                 <h2 id="local-weather-title">Weather near you</h2>
@@ -111,6 +165,7 @@
 
     <script src="main-page-audio.js" defer></script>
     <script src="video-preview.js" defer></script>
+    <script src="video-comments.js" defer></script>
     <script src="local-weather.js" defer></script>
     <script src="local-news.js?v=google-news-link" defer></script>
 </body>

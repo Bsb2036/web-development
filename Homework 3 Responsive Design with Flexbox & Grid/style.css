@@ -350,6 +350,219 @@ p {
     text-underline-offset: 3px;
 }
 
+.video-comments-card {
+    display: grid;
+    gap: 12px;
+}
+
+.video-comments-card > .eyebrow,
+.video-comments-card > h2,
+.video-comments-card > p {
+    margin: 0;
+}
+
+.video-comments-card h2,
+.video-comments-list h3 {
+    color: var(--blue);
+}
+
+.comment-form {
+    display: grid;
+    gap: 16px;
+    max-width: 720px;
+}
+
+.comment-name-field,
+.comment-text-field {
+    display: grid;
+    gap: 6px;
+}
+
+.comment-name-field label,
+.comment-text-field label,
+.teapot-rating-fieldset legend {
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+.comment-name-field label span,
+.teapot-rating-fieldset legend span {
+    font-weight: 400;
+}
+
+.comment-name-field input,
+.comment-text-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 2px solid var(--cardboard);
+    border-radius: 10px;
+    background: var(--bubble);
+    color: var(--espresso);
+    font: inherit;
+}
+
+.comment-text-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.comment-name-field input:focus-visible,
+.comment-text-field textarea:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.teapot-rating-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.teapot-rating-fieldset legend {
+    margin-bottom: 8px;
+}
+
+.teapot-rating {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.teapot-rating-option {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+}
+
+.teapot-rating-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.teapot-rating-icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 2px solid var(--cardboard-light);
+    border-radius: 50%;
+    background: #ffffffa8;
+    font-size: 25px;
+    opacity: 0.48;
+    transition: opacity 140ms ease, transform 140ms ease, background-color 140ms ease;
+}
+
+.teapot-rating-option.is-selected .teapot-rating-icon {
+    border-color: var(--gold-dark);
+    background: var(--gold-light);
+    opacity: 1;
+}
+
+.teapot-rating-option input:focus-visible + .teapot-rating-icon {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.teapot-rating-option:hover .teapot-rating-icon {
+    transform: translateY(-2px);
+}
+
+.comment-form-status {
+    min-height: 1.65em;
+    margin: 0;
+    color: var(--body-text);
+}
+
+.comment-storage-note {
+    color: var(--body-text);
+    font-size: 14px;
+}
+
+.video-comments-list {
+    margin-top: 8px;
+}
+
+.video-comments-list h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.video-comments-list > p {
+    margin: 0;
+}
+
+.video-comments-list ol {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.video-comments-list ol:empty {
+    display: none;
+}
+
+.video-comment {
+    padding: 14px 16px;
+    border: 1px solid var(--cardboard-light);
+    border-radius: 14px;
+    background: #ffffffa8;
+}
+
+.video-comment-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-bottom: 8px;
+}
+
+.video-comment-name {
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+.video-comment-date {
+    color: var(--body-text);
+    font-size: 13px;
+}
+
+.video-comment-rating {
+    margin: 0 0 6px;
+    color: var(--blue-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.video-comment-text {
+    margin: 0;
+    color: var(--body-text);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+}
+
 .video-preview iframe {
     display: block;
     width: 100%;
