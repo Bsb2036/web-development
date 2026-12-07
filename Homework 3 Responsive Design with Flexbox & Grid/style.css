@@ -272,6 +272,91 @@ p {
     font-size: 14px;
 }
 
+.video-player {
+    width: min(100%, 360px);
+    margin-top: 20px;
+}
+
+.video-player h2 {
+    margin: 0 0 8px;
+    color: var(--blue);
+    font-size: 20px;
+}
+
+.video-preview {
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 2px solid var(--cardboard-light);
+    border-radius: 16px;
+    background: #21170d;
+    box-shadow: 0 4px 12px #49342133;
+}
+
+.video-play-button {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    place-items: center;
+    overflow: hidden;
+    border: 0;
+    background: #21170d;
+    cursor: pointer;
+}
+
+.video-play-button img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 140ms ease;
+}
+
+.video-play-icon {
+    position: relative;
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #12566aeb;
+    box-shadow: 0 2px 12px #0008;
+}
+
+.video-play-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: white;
+}
+
+.video-play-button:hover img {
+    filter: brightness(0.75);
+}
+
+.video-caption {
+    margin: 8px 0 2px;
+    color: var(--espresso);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.video-link {
+    color: var(--blue-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.video-preview iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 .weather-card h2 {
     margin-top: 0;
 }

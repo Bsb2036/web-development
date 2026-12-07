@@ -37,6 +37,19 @@
                     <p class="song-transcript" id="teapot-audio-description"><strong>Audio description:</strong> A singer playfully describes a small teapot, its handle and spout, and tipping to pour. The second verse repeats the teapot's pouring actions.</p>
                     <p class="song-status" id="song-status" role="status" aria-live="polite"></p>
                 </div>
+                <section class="video-player" aria-labelledby="featured-video-title">
+                    <h2 id="featured-video-title">Featured video</h2>
+                    <div class="video-preview" id="video-preview">
+                        <button class="video-play-button" id="play-featured-video" type="button" aria-label="Play Leonard Nimoy's Y2K Family Survival Guide video">
+                            <img src="https://i.ytimg.com/vi/oYLkIcTguR0/hqdefault.jpg" alt="" loading="lazy">
+                            <span class="video-play-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
+                            </span>
+                        </button>
+                    </div>
+                    <p class="video-caption">Leonard Nimoy "Y2K Family Survival Guide" (VHS)</p>
+                    <a class="video-link" href="https://www.youtube.com/watch?v=oYLkIcTguR0" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                </section>
             </section>
 
             <section class="content-card highlight-card">
@@ -97,6 +110,7 @@
     </footer>
 
     <script src="main-page-audio.js" defer></script>
+    <script src="video-preview.js" defer></script>
     <script src="local-weather.js" defer></script>
     <script src="local-news.js?v=google-news-link" defer></script>
 </body>
