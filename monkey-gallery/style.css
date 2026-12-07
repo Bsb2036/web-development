@@ -144,6 +144,56 @@ h1 span {
     border: 0;
 }
 
+.monkey-soundtrack {
+    width: min(100%, 440px);
+    margin: 0 auto 34px;
+    padding: 18px;
+    border: 2px solid var(--cardboard);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle, #ffffffb8 0 4px, #a9deeb33 5px, transparent 7px) 0 0 / 24px 24px,
+        var(--bubble);
+    box-shadow: 0 8px 24px #49342133;
+    text-align: center;
+}
+
+.monkey-soundtrack h2 {
+    margin: 0 0 6px;
+    color: var(--blue);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.3rem;
+}
+
+.monkey-soundtrack p {
+    margin: 0 0 12px;
+    color: var(--body-text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.soundtrack-player {
+    width: min(100%, 360px);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 2px solid var(--cardboard);
+    border-radius: 14px;
+    background: var(--espresso);
+    aspect-ratio: 16 / 9;
+}
+
+.soundtrack-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.monkey-soundtrack .soundtrack-credit {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
 .monkey-party {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
