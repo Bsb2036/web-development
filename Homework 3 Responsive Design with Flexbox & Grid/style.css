@@ -570,6 +570,27 @@ p {
     border: 0;
 }
 
+.vikings-audio {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 2px solid var(--cardboard-light);
+}
+
+.vikings-audio h2 {
+    margin: 0 0 8px;
+    color: var(--blue);
+}
+
+.vikings-audio p {
+    color: var(--body-text);
+}
+
+.vikings-audio-status {
+    min-height: 1.65em;
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
 .weather-card h2 {
     margin-top: 0;
 }
