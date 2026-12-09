@@ -33,17 +33,11 @@
         <section class="content-card wide-card project-yell" aria-labelledby="project-yell-heading">
             <h2 id="project-yell-heading">Tarzan Yell</h2>
             <p>The yell plays on this projects page and repeats in a loop. If your browser blocks autoplay, press Play.</p>
-            <div class="project-yell-player">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/dvZIySi9-5Q?autoplay=1&amp;controls=1&amp;loop=1&amp;playlist=dvZIySi9-5Q&amp;rel=0"
-                    title="Tarzan - Free Sound Effect by Free Sound Effects"
-                    loading="eager"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allow="autoplay; encrypted-media; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-            </div>
-            <p class="project-yell-credit">YouTube video by Free Sound Effects.</p>
+            <audio class="project-yell-player" controls autoplay loop preload="auto" aria-describedby="project-yell-description">
+                <source src="assets/tarzan-yell.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+            </audio>
+            <p class="project-yell-credit" id="project-yell-description">A short Tarzan yell repeats in a loop. Use the player controls to pause or adjust the volume.</p>
         </section>
 
         <section class="project-filters wide-card" aria-label="Filter projects">
