@@ -26,19 +26,17 @@
         </header>
 
         <section class="monkey-soundtrack" aria-labelledby="soundtrack-heading">
-            <h2 id="soundtrack-heading">Monkey Gallery Soundtrack</h2>
-            <p>Play the Monkees TV theme; it will repeat when the video ends.</p>
-            <div class="soundtrack-player">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/n1ntUMsykjk?autoplay=1&amp;controls=1&amp;loop=1&amp;playlist=n1ntUMsykjk&amp;rel=0"
-                    title="The Monkees - (Theme From) The Monkees (TV Version)"
-                    loading="lazy"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-            </div>
-            <p class="soundtrack-credit">Video by THE MONKEES - Topic. Press Play to start; autoplay is off.</p>
+            <h2 id="soundtrack-heading">Monkey Calls</h2>
+            <p>Loud howler monkey calls repeat on a loop. Autoplay with sound may be blocked by browser settings; press Play if needed.</p>
+            <audio id="monkey-sounds" class="soundtrack-player" controls autoplay loop preload="auto" aria-describedby="soundtrack-credit">
+                <source src="https://upload.wikimedia.org/wikipedia/commons/8/81/Mantled_Howler_Monkey_%28Alouatta_palliata%29_%28W_ALOUATTA_PALLIATA_R1_C2%29.ogg" type="audio/ogg">
+                Your browser does not support audio playback.
+            </audio>
+            <p class="soundtrack-credit" id="soundtrack-credit">
+                “Mantled Howler Monkey (Alouatta palliata)” recording provided by the British Library via
+                <a href="https://commons.wikimedia.org/wiki/File:Mantled_Howler_Monkey_(Alouatta_palliata)_(W_ALOUATTA_PALLIATA_R1_C2).ogg">Wikimedia Commons</a>,
+                licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+            </p>
         </section>
 
         <section class="monkey-party">
@@ -120,6 +118,7 @@
     </main>
 
     <script>
+        document.querySelector("#monkey-sounds").volume = 1;
         const party = document.querySelector(".monkey-party");
         let draggedCard = null;
 
