@@ -7,104 +7,84 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <title>Projects - My Web Development Portfolio</title>
+    <title>Project Timeline | Brians Portfolio</title>
 </head>
 <body>
 
     <header class="site-header">
-        <span class="brand">Brian's Portfolio</span>
-        <nav aria-label="Portfolio">
+        <a class="brand" href="index.html">Brians Portfolio</a>
+        <nav aria-label="Main navigation">
             <ul>
-                <li><a href="https://bsb2036.github.io/web-development/Homework%203%20Responsive%20Design%20with%20Flexbox%20%26%20Grid/index.html">Home</a></li>
-                <li><a href="projects.html" aria-current="page"><strong>Projects</strong></a></li>
-                <li><a href="https://bsb2036.github.io/web-development/Homework%203%20Responsive%20Design%20with%20Flexbox%20%26%20Grid/contact.html#contact-form">Contact Me</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" aria-current="page"><strong>Project Timeline</strong></a></li>
+                <li><a href="contact.html">About &amp; Contact</a></li>
+                <li><a href="class-feedback.html">Class Reflection</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="page-shell">
         <div class="page-grid projects-grid">
-        <section class="content-card wide-card" id="work-overview">
-            <p class="eyebrow">COURSEWORK COLLECTION</p>
-            <h1>Projects &amp; Coursework</h1>
-            <p>Browse my web development work in order, from my first HTML page through the portfolio assignments and interactive gallery.</p>
-        </section>
+            <section class="content-card wide-card" id="work-overview">
+                <p class="eyebrow">FROM FIRST PAGE TO LATEST WORK</p>
+                <h1>Projects in Chronological Order</h1>
+                <p>Explore each step of my web development work, from the first HTML exercise to later projects.</p>
+            </section>
 
-        <section class="content-card wide-card project-yell" aria-labelledby="project-yell-heading">
-            <h2 id="project-yell-heading">Tarzan Yell</h2>
-            <p>The yell plays on this projects page and repeats in a loop. If your browser blocks autoplay, press Play.</p>
-            <audio class="project-yell-player" controls autoplay loop preload="auto" aria-describedby="project-yell-description">
-                <source src="assets/tarzan-yell.mp3" type="audio/mpeg">
-                Your browser does not support audio playback.
-            </audio>
-            <p class="project-yell-credit" id="project-yell-description">A short Tarzan yell repeats in a loop. Use the player controls to pause or adjust the volume.</p>
-        </section>
-
-        <section class="project-filters wide-card" aria-label="Filter projects">
-            <div class="filter-buttons" role="group" aria-label="Project categories">
-                <button type="button" class="filter-button" data-project-filter="all" aria-pressed="true">All projects</button>
-                <button type="button" class="filter-button" data-project-filter="coursework" aria-pressed="false">Coursework</button>
-                <button type="button" class="filter-button" data-project-filter="interactive" aria-pressed="false">Interactive</button>
-                <button type="button" class="filter-button" data-project-filter="additional" aria-pressed="false">Additional</button>
-            </div>
-            <p class="filter-status" data-filter-status role="status" aria-live="polite" aria-atomic="true"></p>
-        </section>
-
-            <article data-project-category="coursework">
-                <p class="eyebrow">FIRST WEB PAGE</p>
-                <h2>Hello, World!</h2>
-                <p>My earliest HTML page, with a short introduction, a list, and a monkey photo.</p>
-                <a class="action-link" href="../index.html">View my first page <span>&rarr; Opens the original web page</span></a>
+            <article>
+                <p class="eyebrow">01 - FIRST WEB PAGE</p>
+                <h2>01. My First Web Page</h2>
+                <p>A first HTML exercise with a short introduction, a list, a link, and an image.</p>
+                <a class="action-link" href="../01-first-web-page/index.html">Open the first page <span>&rarr; View the original exercise</span></a>
             </article>
 
-            <article data-project-category="coursework">
-                <p class="eyebrow">HOMEWORK 1</p>
-                <h2>My First Web Page</h2>
-                <p>My first web development assignment: an interactive monkey gallery built with HTML, CSS, and JavaScript.</p>
-                <a class="action-link" href="../homework-1/index.html">View Homework 1 <span>&rarr; Opens the first homework page</span></a>
+            <article>
+                <p class="eyebrow">02 - MONKEY BUSINESS</p>
+                <h2>02. Monkey Business</h2>
+                <img class="project-image" src="../assets/monkey.jpg" alt="Two young monkeys sitting together">
+                <p>An interactive monkey gallery with drag-and-drop and keyboard reordering.</p>
+                <a class="action-link" href="../02-homework-1-monkey-business/index.html">Open Monkey Business <span>&rarr; View the interactive gallery</span></a>
             </article>
 
-            <article data-project-category="coursework">
-                <p class="eyebrow">HOMEWORK 2</p>
-                <h2>Portfolio Foundations</h2>
-                <p>A multi-page portfolio introducing semantic page structure, navigation, and project layouts.</p>
-                <a class="action-link" href="../web%20devlopment%20homework%202/index.html">View Homework 2 <span>&rarr; Opens the second homework page</span></a>
+            <article>
+                <p class="eyebrow">03 - PORTFOLIO: FIRST VERSION</p>
+                <h2>03. Portfolio: First Version</h2>
+                <img class="project-image" src="../03-homework-2-portfolio/portfolio-wireframe.jpg" alt="Wireframe sketch of the original three-page portfolio">
+                <p>The earlier portfolio iteration, kept as an archive before the responsive redesign.</p>
+                <a class="action-link" href="../03-homework-2-portfolio/index.html">Open Homework 2 archive <span>&rarr; View the earlier portfolio</span></a>
             </article>
 
-            <article data-project-category="coursework">
-                <p class="eyebrow">HOMEWORK 3</p>
-                <h2>Responsive Portfolio</h2>
-                <img class="project-image" src="portfolio-wireframe.jpg" alt="Wireframe sketch showing the Home, Projects, and About/Contact page layouts">
-                <p>A responsive portfolio using Flexbox, Grid, and a shared site navigation.</p>
+            <article>
+                <p class="eyebrow">04 - TASK DASHBOARD</p>
+                <h2>04. Task Dashboard</h2>
+                <p>A responsive React task manager with custom lists, tags, filters, and task completion tools.</p>
+                <a class="action-link" href="https://github.com/Bsb2036/task-dashboard" target="_blank" rel="noopener noreferrer">
+                    View the project <span>&rarr; Open Task Dashboard on GitHub</span>
+                </a>
             </article>
 
-            <article data-project-category="interactive">
-                <p class="eyebrow">INTERACTIVE PROJECT</p>
-                <h2>Monkey Gallery</h2>
-                <p>Explore and rearrange an interactive gallery of monkey characters.</p>
-                <a class="action-link" href="../monkey-gallery/index.html">Open the monkey gallery <span>&rarr; Opens the interactive gallery</span></a>
-            </article>
-
-            <article data-project-category="additional">
-                <p class="eyebrow">ADDITIONAL PROJECT</p>
-                <h2>Linda's Care Team Shared Space</h2>
+            <article>
+                <p class="eyebrow">05 - LINDA'S CARE TEAM SHARED SPACE</p>
+                <h2>05. Linda's Care Team Shared Space</h2>
                 <p>A shared space for Linda's care team, with a little planning to make more room for what matters.</p>
-                <a class="action-link" href="https://bsb2036.github.io/Brian/linda.html">Visit the shared space <span>&rarr; Opens Linda's care team page</span></a>
+                <a class="action-link" href="https://bsb2036.github.io/Brian/linda.html" target="_blank" rel="noopener noreferrer">
+                    Visit the shared space <span>&rarr; Opens Linda's care team page</span>
+                </a>
             </article>
 
-            <article data-project-category="interactive">
-                <p class="eyebrow">INTERACTIVE PROJECT</p>
-                <h2>Campus Online Assignment Hub</h2>
-                <p>A responsive practice workspace with searchable web development assignments, topic filters, and expandable briefs.</p>
-                <a class="action-link" href="../campus-online/index.html">Open Campus Online <span>&rarr; Browse sample assignments</span></a>
+            <article>
+                <p class="eyebrow">06 - BRIANS PORTFOLIO</p>
+                <h2>06. Brians Portfolio</h2>
+                <img class="project-image" src="portfolio-wireframe.jpg" alt="Wireframe sketch showing the Home, Projects, and About/Contact page layouts">
+                <p>The final four-page portfolio, built with responsive layouts and shared navigation.</p>
+                <a class="action-link" href="index.html">Open the final portfolio <span>&rarr; Return to Brians Portfolio</span></a>
             </article>
         </div>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Brian. Built with To much time on my Hands.</p>
+        <p>&copy; 2026 Brians Portfolio</p>
     </footer>
 
-    <script src="projects-filter.js" defer></script>
 </body>
 </html>
