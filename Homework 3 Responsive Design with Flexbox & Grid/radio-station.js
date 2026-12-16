@@ -106,6 +106,7 @@ async function fetchStations(location, requestId) {
         is_https: "true",
         limit: "100",
         order: "clickcount",
+        codec: "MP3",
         reverse: "true"
     });
     if (location.state) {
@@ -122,7 +123,8 @@ async function fetchStations(location, requestId) {
 
     results = results.filter((station) => {
         const streamUrl = station.url_resolved || station.url;
-        return station.lastcheckok === 1 && station.hls === 0 && streamUrl && streamUrl.startsWith("https://");
+        return station.lastcheckok === 1 && station.hls === 0 && station.codec === "MP3" &&
+            streamUrl && streamUrl.startsWith("https://");
     });
 
     if (!results.length && location.state) {
@@ -135,12 +137,13 @@ async function fetchStations(location, requestId) {
         if (requestId !== stationLookupId) return;
         results = results.filter((station) => {
             const streamUrl = station.url_resolved || station.url;
-            return station.lastcheckok === 1 && station.hls === 0 && streamUrl && streamUrl.startsWith("https://");
+            return station.lastcheckok === 1 && station.hls === 0 && station.codec === "MP3" &&
+                streamUrl && streamUrl.startsWith("https://");
         });
     }
 
     if (!results.length) {
-        throw new Error(`No working HTTPS stations were found near ${location.displayName}. Try another location.`);
+        throw new Error(`No working MP3 stations were found near ${location.displayName}. Try another location.`);
     }
 
     stations = results;
