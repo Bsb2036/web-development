@@ -99,6 +99,22 @@ body {
     background: #3b82f6;
 }
 
+.color-reset {
+    position: relative;
+    background: #d8b687;
+}
+
+.color-reset::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--espresso);
+    content: "\21BA";
+    font-size: 20px;
+    font-weight: 700;
+}
+
 .brand {
     color: var(--muted);
     font-size: clamp(18px, 2.5vw, 24px);
