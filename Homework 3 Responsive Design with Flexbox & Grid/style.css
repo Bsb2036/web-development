@@ -682,6 +682,27 @@ p {
     font-size: 14px;
 }
 
+.radio-card h2 {
+    margin-top: 0;
+}
+
+.radio-player {
+    display: block;
+    width: min(100%, 520px);
+    margin: 16px 0 10px;
+}
+
+.radio-station-link {
+    margin: 0;
+    font-size: 14px;
+}
+
+.radio-station-link a {
+    color: var(--blue-dark);
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
 .weather-card h2 {
     margin-top: 0;
 }
