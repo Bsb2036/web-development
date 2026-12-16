@@ -34,6 +34,8 @@ function render() {
         cell.textContent = board[index];
         cell.disabled = Boolean(board[index]) || gameOver || computerThinking;
         cell.classList.remove("is-winner");
+        cell.classList.toggle("mark-x", board[index] === "X");
+        cell.classList.toggle("mark-o", board[index] === "O");
         cell.setAttribute("aria-label", board[index] ? `Square ${index + 1}: ${board[index]}` : `Square ${index + 1}: empty`);
     });
 }
