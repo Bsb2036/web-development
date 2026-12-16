@@ -19,7 +19,7 @@ async function playExplosionSound() {
 
         const context = explosionAudioContext;
         const now = context.currentTime;
-        const duration = 0.5;
+        const noiseDuration = 1.05;
         const masterGain = context.createGain();
         masterGain.gain.setValueAtTime(0.32, now);
         const compressor = context.createDynamicsCompressor();
@@ -31,43 +31,76 @@ async function playExplosionSound() {
         masterGain.connect(compressor);
         compressor.connect(context.destination);
 
-        const noiseBuffer = context.createBuffer(1, context.sampleRate * duration, context.sampleRate);
+        const noiseBuffer = context.createBuffer(1, context.sampleRate * noiseDuration, context.sampleRate);
         const noiseData = noiseBuffer.getChannelData(0);
         for (let index = 0; index < noiseData.length; index += 1) {
             noiseData[index] = Math.random() * 2 - 1;
         }
 
-        [0, 0.22, 0.46, 0.7].forEach((delay, index) => {
+        const impacts = [
+            { delay: 0, duration: 1.05, pitch: 1, level: 1 },
+            { delay: 0.31, duration: 0.85, pitch: 0.76, level: 0.72 },
+            { delay: 0.74, duration: 0.75, pitch: 0.62, level: 0.6 },
+            { delay: 1.08, duration: 0.9, pitch: 0.52, level: 0.5 },
+        ];
+
+        impacts.forEach(({ delay, duration, pitch, level }) => {
             const startTime = now + delay;
-            const pitch = [1, 0.82, 1.12, 0.74][index];
             const noise = context.createBufferSource();
             noise.buffer = noiseBuffer;
 
-            const lowPass = context.createBiquadFilter();
-            lowPass.type = "lowpass";
-            lowPass.frequency.setValueAtTime(1500, startTime);
-            lowPass.frequency.exponentialRampToValueAtTime(120, startTime + duration);
-            const noiseEnvelope = context.createGain();
-            noiseEnvelope.gain.setValueAtTime(0.9, startTime);
-            noiseEnvelope.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
-            noise.connect(lowPass);
-            lowPass.connect(noiseEnvelope);
-            noiseEnvelope.connect(masterGain);
+            const blastFilter = context.createBiquadFilter();
+            blastFilter.type = "lowpass";
+            blastFilter.frequency.setValueAtTime(3000, startTime);
+            blastFilter.frequency.exponentialRampToValueAtTime(100, startTime + duration);
+            const blastEnvelope = context.createGain();
+            blastEnvelope.gain.setValueAtTime(0.95 * level, startTime);
+            blastEnvelope.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+            noise.connect(blastFilter);
+            blastFilter.connect(blastEnvelope);
+            blastEnvelope.connect(masterGain);
+
+            const crack = context.createBufferSource();
+            crack.buffer = noiseBuffer;
+            const crackFilter = context.createBiquadFilter();
+            crackFilter.type = "highpass";
+            crackFilter.frequency.setValueAtTime(5500, startTime);
+            crackFilter.frequency.exponentialRampToValueAtTime(900, startTime + 0.14);
+            const crackEnvelope = context.createGain();
+            crackEnvelope.gain.setValueAtTime(0.85 * level, startTime);
+            crackEnvelope.gain.exponentialRampToValueAtTime(0.01, startTime + 0.14);
+            crack.connect(crackFilter);
+            crackFilter.connect(crackEnvelope);
+            crackEnvelope.connect(masterGain);
 
             const rumble = context.createOscillator();
             rumble.type = "sine";
-            rumble.frequency.setValueAtTime(110 * pitch, startTime);
-            rumble.frequency.exponentialRampToValueAtTime(40 * pitch, startTime + duration);
+            rumble.frequency.setValueAtTime(95 * pitch, startTime);
+            rumble.frequency.exponentialRampToValueAtTime(27 * pitch, startTime + duration);
             const rumbleEnvelope = context.createGain();
-            rumbleEnvelope.gain.setValueAtTime(0.7, startTime);
+            rumbleEnvelope.gain.setValueAtTime(0.9 * level, startTime);
             rumbleEnvelope.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
             rumble.connect(rumbleEnvelope);
             rumbleEnvelope.connect(masterGain);
 
+            const body = context.createOscillator();
+            body.type = "triangle";
+            body.frequency.setValueAtTime(62 * pitch, startTime);
+            body.frequency.exponentialRampToValueAtTime(24 * pitch, startTime + duration);
+            const bodyEnvelope = context.createGain();
+            bodyEnvelope.gain.setValueAtTime(0.28 * level, startTime);
+            bodyEnvelope.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+            body.connect(bodyEnvelope);
+            bodyEnvelope.connect(masterGain);
+
             noise.start(startTime);
-            rumble.start(startTime);
             noise.stop(startTime + duration);
+            crack.start(startTime);
+            crack.stop(startTime + 0.14);
+            rumble.start(startTime);
             rumble.stop(startTime + duration);
+            body.start(startTime);
+            body.stop(startTime + duration);
         });
     } catch (error) {
         selfDestructButton.title = `Explosion sound could not play: ${error.message}`;
@@ -80,7 +113,7 @@ function triggerPageExplosion() {
     explosionInProgress = true;
     selfDestructButton.disabled = true;
     selfDestructButton.textContent = "Rebuilding...";
-    selfDestructButton.title = "Playing four layered explosion booms at a capped volume.";
+    selfDestructButton.title = "Playing sharp blast cracks and deep, layered explosion rumbles at a capped volume.";
     playExplosionSound();
     document.body.classList.add("self-destruct-active");
 
