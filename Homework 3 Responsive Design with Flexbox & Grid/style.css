@@ -48,10 +48,55 @@ body {
 
 .site-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
     padding: 24px 0 16px;
+}
+
+.color-picker {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.color-button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #49342155;
+}
+
+.color-button:hover,
+.color-button:focus-visible {
+    transform: translateY(-2px);
+}
+
+.color-button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.color-button.is-selected {
+    outline: 3px solid var(--espresso);
+    outline-offset: 2px;
+}
+
+.color-red {
+    background: #ef4444;
+}
+
+.color-yellow {
+    background: #facc15;
+}
+
+.color-blue {
+    background: #3b82f6;
 }
 
 .brand {
