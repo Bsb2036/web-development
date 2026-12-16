@@ -1,59 +1,27 @@
 const selfDestructButton = document.querySelector("[data-self-destruct]");
 const explosionColors = ["#ef4444", "#facc15", "#3b82f6", "#8b5cf6", "#fff7db"];
+const explosionAudioUrl = new URL(
+    "freesound_community-hq-explosion-6288.mp3",
+    document.currentScript.src
+);
 let explosionInProgress = false;
-let explosionAudioContext = null;
+let explosionAudio = null;
 
-async function playCartoonSirenSound() {
-    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextConstructor) {
-        selfDestructButton.title = "Siren sound is unavailable in this browser.";
-        return;
-    }
-
+async function playExplosionSound() {
     try {
-        explosionAudioContext = explosionAudioContext || new AudioContextConstructor();
-        await explosionAudioContext.resume();
-        if (explosionAudioContext.state !== "running") {
-            throw new Error("Your browser did not allow audio playback.");
+        if (!explosionAudio) {
+            explosionAudio = new Audio(explosionAudioUrl.href);
+            explosionAudio.preload = "auto";
         }
 
-        const context = explosionAudioContext;
-        const now = context.currentTime;
-        const masterGain = context.createGain();
-        masterGain.gain.setValueAtTime(0.32, now);
-        const compressor = context.createDynamicsCompressor();
-        compressor.threshold.setValueAtTime(-8, now);
-        compressor.knee.setValueAtTime(6, now);
-        compressor.ratio.setValueAtTime(12, now);
-        compressor.attack.setValueAtTime(0.005, now);
-        compressor.release.setValueAtTime(0.12, now);
-        masterGain.connect(compressor);
-        compressor.connect(context.destination);
-
-        const siren = context.createOscillator();
-        siren.type = "triangle";
-        siren.frequency.setValueAtTime(480, now);
-        siren.frequency.exponentialRampToValueAtTime(780, now + 0.26);
-        siren.frequency.exponentialRampToValueAtTime(480, now + 0.52);
-        siren.frequency.setValueAtTime(480, now + 0.62);
-        siren.frequency.exponentialRampToValueAtTime(780, now + 0.88);
-        siren.frequency.exponentialRampToValueAtTime(480, now + 1.14);
-
-        const sirenEnvelope = context.createGain();
-        sirenEnvelope.gain.setValueAtTime(0, now);
-        sirenEnvelope.gain.linearRampToValueAtTime(0.22, now + 0.04);
-        sirenEnvelope.gain.setValueAtTime(0.22, now + 0.47);
-        sirenEnvelope.gain.linearRampToValueAtTime(0.001, now + 0.52);
-        sirenEnvelope.gain.setValueAtTime(0.001, now + 0.62);
-        sirenEnvelope.gain.linearRampToValueAtTime(0.22, now + 0.67);
-        sirenEnvelope.gain.setValueAtTime(0.22, now + 1.08);
-        sirenEnvelope.gain.linearRampToValueAtTime(0.001, now + 1.14);
-        siren.connect(sirenEnvelope);
-        sirenEnvelope.connect(masterGain);
-        siren.start(now);
-        siren.stop(now + 1.15);
+        if (!explosionAudio.paused) {
+            explosionAudio.pause();
+        }
+        explosionAudio.currentTime = 0;
+        explosionAudio.volume = 0.45;
+        await explosionAudio.play();
     } catch (error) {
-        selfDestructButton.title = `Siren sound could not play: ${error.message}`;
+        selfDestructButton.title = `Explosion sound could not play: ${error.message}`;
     }
 }
 
@@ -63,8 +31,8 @@ function triggerPageExplosion() {
     explosionInProgress = true;
     selfDestructButton.disabled = true;
     selfDestructButton.textContent = "Rebuilding...";
-    selfDestructButton.title = "Playing a short, retro game-style siren at a capped volume.";
-    playCartoonSirenSound();
+    selfDestructButton.title = "Playing the supplied explosion sound at a capped volume.";
+    playExplosionSound();
     document.body.classList.add("self-destruct-active");
 
     const overlay = document.createElement("div");
