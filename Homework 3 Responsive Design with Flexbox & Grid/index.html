@@ -66,6 +66,25 @@
                 <p>Returned to school and not screwing up to badly I Hope</p>
             </section>
 
+            <section class="content-card tic-tac-toe-card wide-card" aria-labelledby="tic-tac-toe-title">
+                <p class="eyebrow">PLAY A GAME</p>
+                <h2 id="tic-tac-toe-title">Tic-Tac-Toe</h2>
+                <p>You are <strong>X</strong>. The computer is <strong>O</strong>.</p>
+                <div class="tic-tac-toe-board" id="tic-tac-toe-board" role="grid" aria-label="Tic-tac-toe board">
+                    <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="0" aria-label="Top left"></button>
+                    <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="1" aria-label="Top center"></button>
+                    <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="2" aria-label="Top right"></button>
+                    <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="3" aria-label="Middle left"></button>
+                    <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="4" aria-label="Center"></button>
+                    <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="5" aria-label="Middle right"></button>
+                    <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="6" aria-label="Bottom left"></button>
+                    <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="7" aria-label="Bottom center"></button>
+                    <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="8" aria-label="Bottom right"></button>
+                </div>
+                <p class="tic-tac-toe-status" id="tic-tac-toe-status" role="status" aria-live="polite">Your turn.</p>
+                <button class="weather-button" id="tic-tac-toe-reset" type="button">New game</button>
+            </section>
+
             <section class="content-card wide-card video-comments-card" aria-labelledby="video-comments-title">
                 <p class="eyebrow">SHARE YOUR THOUGHTS</p>
                 <h2 id="video-comments-title">Comment on the video</h2>
@@ -176,5 +195,6 @@
     <script src="local-weather.js" defer></script>
     <script src="local-news.js?v=google-news-link" defer></script>
     <script src="background-color.js?v=4664ba4" defer></script>
+    <script src="tic-tac-toe.js" defer></script>
 </body>
 </html>

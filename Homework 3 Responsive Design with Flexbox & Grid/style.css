@@ -698,6 +698,60 @@ p {
     opacity: 0.7;
 }
 
+.tic-tac-toe-card {
+    text-align: center;
+}
+
+.tic-tac-toe-card h2,
+.tic-tac-toe-card .eyebrow {
+    margin-top: 0;
+}
+
+.tic-tac-toe-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(72px, 110px));
+    justify-content: center;
+    gap: 8px;
+    margin: 20px auto 16px;
+}
+
+.tic-tac-toe-cell {
+    aspect-ratio: 1;
+    border: 2px solid var(--blue);
+    border-radius: 16px;
+    background: #ffffffa8;
+    color: var(--espresso);
+    cursor: pointer;
+    font: 700 clamp(40px, 8vw, 64px)/1 "DM Sans", Arial, sans-serif;
+    box-shadow: 0 4px 10px #49342133;
+}
+
+.tic-tac-toe-cell:hover:not(:disabled) {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.tic-tac-toe-cell:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.tic-tac-toe-cell:disabled {
+    cursor: default;
+}
+
+.tic-tac-toe-cell.is-winner {
+    border-color: var(--gold-dark);
+    background: var(--gold-light);
+}
+
+.tic-tac-toe-status {
+    min-height: 1.65em;
+    margin: 12px 0;
+    color: var(--body-text);
+    font-weight: 700;
+}
+
 .weather-status {
     min-height: 1.65em;
     margin: 12px 0;
