@@ -4,6 +4,7 @@ const resetButton = document.querySelector("[data-reset-background]");
 
 function applyBackgroundColor(color) {
     document.body.style.background = color;
+    document.body.style.backgroundSize = "auto";
     document.documentElement.style.setProperty("--page-base", color);
 
     if (resetButton) {
@@ -28,7 +29,10 @@ colorButtons.forEach((button) => {
 
 if (resetButton) {
     resetButton.addEventListener("click", () => {
-        document.body.style.removeProperty("background");
+        document.body.style.background =
+            "repeating-linear-gradient(3deg, transparent 0 7px, var(--cardboard-grain) 8px 9px, transparent 10px 17px)," +
+            "linear-gradient(135deg, var(--cardboard-light), var(--cardboard) 58%, var(--cardboard-dark))";
+        document.body.style.backgroundSize = "100% 18px, auto";
         document.documentElement.style.removeProperty("--page-base");
         localStorage.removeItem(colorStorageKey);
 
