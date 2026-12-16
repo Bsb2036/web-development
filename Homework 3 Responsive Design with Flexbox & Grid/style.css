@@ -100,18 +100,14 @@ body {
 }
 
 .color-reset {
-    position: relative;
+    width: auto;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
     background: #d8b687;
-}
-
-.color-reset::after {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
     color: var(--espresso);
-    content: "\21BA";
-    font-size: 20px;
+    font-family: inherit;
+    font-size: 14px;
     font-weight: 700;
 }
 
