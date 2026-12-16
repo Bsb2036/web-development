@@ -58,6 +58,7 @@ body {
 .color-picker {
     display: flex;
     flex-basis: 100%;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
 }
@@ -73,6 +74,8 @@ body {
     font: inherit;
     font-size: 13px;
     font-weight: 700;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .color-button:hover,
@@ -102,6 +105,11 @@ body {
 
 .color-blue {
     background: #3b82f6;
+    color: #fff;
+}
+
+.color-purple {
+    background: #8b5cf6;
     color: #fff;
 }
 
