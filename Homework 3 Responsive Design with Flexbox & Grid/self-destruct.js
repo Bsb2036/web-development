@@ -21,11 +21,11 @@ async function playExplosionSound() {
         const now = context.currentTime;
         const noiseDuration = 1.05;
         const masterGain = context.createGain();
-        masterGain.gain.setValueAtTime(0.32, now);
+        masterGain.gain.setValueAtTime(0.45, now);
         const compressor = context.createDynamicsCompressor();
-        compressor.threshold.setValueAtTime(-8, now);
-        compressor.knee.setValueAtTime(8, now);
-        compressor.ratio.setValueAtTime(12, now);
+        compressor.threshold.setValueAtTime(-5, now);
+        compressor.knee.setValueAtTime(6, now);
+        compressor.ratio.setValueAtTime(16, now);
         compressor.attack.setValueAtTime(0.003, now);
         compressor.release.setValueAtTime(0.2, now);
         masterGain.connect(compressor);
@@ -85,8 +85,8 @@ async function playExplosionSound() {
 
             const body = context.createOscillator();
             body.type = "triangle";
-            body.frequency.setValueAtTime(62 * pitch, startTime);
-            body.frequency.exponentialRampToValueAtTime(24 * pitch, startTime + duration);
+            body.frequency.setValueAtTime(145 * pitch, startTime);
+            body.frequency.exponentialRampToValueAtTime(70 * pitch, startTime + duration);
             const bodyEnvelope = context.createGain();
             bodyEnvelope.gain.setValueAtTime(0.28 * level, startTime);
             bodyEnvelope.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
