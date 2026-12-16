@@ -686,18 +686,89 @@ p {
     margin-top: 0;
 }
 
+.radio-location-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.radio-location-form,
+.radio-location-field,
+.radio-station-field {
+    display: grid;
+    gap: 8px;
+}
+
+.radio-location-form {
+    flex: 1 1 320px;
+}
+
+.radio-location-field,
+.radio-station-field {
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+.radio-location-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.radio-location-search input,
+.radio-station-field select {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid var(--cardboard);
+    border-radius: 10px;
+    background: var(--bubble);
+    color: var(--espresso);
+    font: inherit;
+}
+
+.radio-location-search input {
+    flex: 1 1 180px;
+}
+
+.radio-station-field {
+    max-width: 520px;
+}
+
+.radio-station-field select {
+    width: 100%;
+}
+
+.radio-location-search input:focus-visible,
+.radio-station-field select:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
 .radio-player {
     display: block;
     width: min(100%, 520px);
     margin: 16px 0 10px;
 }
 
-.radio-station-link {
+.radio-player[hidden] {
+    display: none;
+}
+
+.radio-status {
+    min-height: 1.65em;
+    margin: 12px 0;
+    color: var(--body-text);
+}
+
+.radio-attribution {
     margin: 0;
     font-size: 14px;
 }
 
-.radio-station-link a {
+.radio-attribution a {
     color: var(--blue-dark);
     font-weight: 700;
     text-underline-offset: 3px;

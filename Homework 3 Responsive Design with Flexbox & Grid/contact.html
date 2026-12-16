@@ -92,13 +92,29 @@
 
         <section class="content-card wide-card radio-card" aria-labelledby="radio-title">
             <p class="eyebrow">LISTEN LIVE</p>
-            <h2 id="radio-title">WBUR 90.9 FM</h2>
-            <p>Listen to WBUR, a Boston-area public radio station. The live program changes throughout the day.</p>
-            <audio class="radio-player" controls preload="none" aria-label="Listen to WBUR 90.9 FM live">
-                <source src="https://wbur.streamguys1.com/wbur" type="audio/mpeg">
+            <h2 id="radio-title">Find a Local Radio Station</h2>
+            <p>Use your location or search for a city or ZIP code to find nearby stations. Choose a station below, then press Play. If you use your location, its coordinates are sent to OpenStreetMap to identify your area.</p>
+            <div class="radio-location-controls">
+                <button class="weather-button" id="radio-use-location" type="button">Use my location</button>
+                <form class="radio-location-form" id="radio-location-form">
+                    <label class="radio-location-field" for="radio-location-input">Or search for a location</label>
+                    <div class="radio-location-search">
+                        <input id="radio-location-input" name="location" type="search" maxlength="120" placeholder="City or ZIP code" required>
+                        <button class="weather-button" type="submit">Find stations</button>
+                    </div>
+                </form>
+            </div>
+            <label class="radio-station-field" for="radio-station-select">
+                <span>Stations near <span id="radio-location-name">your selected location</span></span>
+                <select id="radio-station-select" disabled>
+                    <option>Find a location to load nearby stations</option>
+                </select>
+            </label>
+            <audio class="radio-player" id="radio-player" controls preload="none" aria-label="Selected local radio station" hidden>
                 Your browser does not support audio playback.
             </audio>
-            <p class="radio-station-link">Having trouble with the player? <a href="https://www.wbur.org/radio" target="_blank" rel="noopener noreferrer">Listen on WBUR's official radio page</a>.</p>
+            <p class="radio-status" id="radio-status" role="status" aria-live="polite">Choose a location to find stations.</p>
+            <p class="radio-attribution">Station listings from <a href="https://www.radio-browser.info/" target="_blank" rel="noopener noreferrer">Radio Browser</a>. Location lookup &copy; <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p>
         </section>
         </div>
     </main>
@@ -110,5 +126,6 @@
     <script src="../contact-form.js" defer></script>
     <script src="vikings-call.js" defer></script>
     <script src="background-color.js?v=4664ba4" defer></script>
+    <script src="radio-station.js?v=location-picker" defer></script>
 </body>
 </html>
