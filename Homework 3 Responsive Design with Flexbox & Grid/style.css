@@ -93,6 +93,127 @@ body {
     outline-offset: 2px;
 }
 
+.self-destruct-button {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 3px solid #fff;
+    border-radius: 20px;
+    background: #8f1d14;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #49342155;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.self-destruct-button:hover:not(:disabled) {
+    background: #68140e;
+    transform: translateY(-2px);
+}
+
+.self-destruct-button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.self-destruct-button:disabled {
+    cursor: wait;
+}
+
+.self-destruct-active {
+    animation: page-rattle 650ms linear both;
+    overflow-x: hidden;
+}
+
+.self-destruct-active .self-destruct-piece {
+    animation: page-burst 850ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.self-destruct-overlay {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    background: radial-gradient(circle, #ffdb67dd 0 3%, #ef444488 15%, #8f1d1488 35%, transparent 68%);
+    pointer-events: none;
+    animation: explosion-flash 1100ms ease-out both;
+}
+
+.self-destruct-message {
+    position: relative;
+    z-index: 1;
+    color: #fff7db;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(48px, 12vw, 128px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-shadow: 5px 6px 0 #8f1d14, 0 0 30px #ef4444;
+    transform: rotate(-8deg) scale(0.2);
+    animation: explosion-message 950ms cubic-bezier(0.15, 0.75, 0.2, 1) both;
+}
+
+.explosion-particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--particle-size);
+    height: calc(var(--particle-size) * 0.7);
+    border: 2px solid #fff7dbcc;
+    border-radius: 3px 8px 2px 6px;
+    background: var(--particle-color);
+    box-shadow: 0 0 14px #ffdb6788;
+    animation: particle-burst 1000ms cubic-bezier(0.12, 0.72, 0.22, 1) both;
+}
+
+@keyframes page-rattle {
+    0%, 100% { transform: translate(0); }
+    15% { transform: translate(-8px, 5px) rotate(-0.4deg); }
+    30% { transform: translate(7px, -5px) rotate(0.4deg); }
+    45% { transform: translate(-6px, -3px) rotate(-0.3deg); }
+    60% { transform: translate(5px, 4px) rotate(0.3deg); }
+    75% { transform: translate(-3px, 2px); }
+}
+
+@keyframes page-burst {
+    0%, 12% { opacity: 1; transform: translate(0) rotate(0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--burst-x), var(--burst-y)) rotate(var(--burst-rotation)) scale(0.35); }
+}
+
+@keyframes explosion-flash {
+    0% { opacity: 0; }
+    18% { opacity: 1; }
+    48% { opacity: 0.85; }
+    100% { opacity: 0; }
+}
+
+@keyframes explosion-message {
+    0% { opacity: 0; transform: rotate(-8deg) scale(0.2); }
+    28% { opacity: 1; transform: rotate(5deg) scale(1.12); }
+    48% { transform: rotate(-3deg) scale(1); }
+    100% { opacity: 0; transform: rotate(8deg) scale(1.3); }
+}
+
+@keyframes particle-burst {
+    0% { opacity: 0; transform: translate(-50%, -50%) rotate(0) scale(0.2); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--particle-x), var(--particle-y)) rotate(var(--particle-rotation)) scale(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .self-destruct-active,
+    .self-destruct-active .self-destruct-piece,
+    .self-destruct-overlay,
+    .self-destruct-message,
+    .explosion-particle {
+        animation-duration: 1ms;
+    }
+}
+
 .color-red {
     background: #ef4444;
     color: #fff;
