@@ -19,10 +19,17 @@ async function playExplosionSound() {
 
         const context = explosionAudioContext;
         const now = context.currentTime;
-        const duration = 0.8;
+        const duration = 0.5;
         const masterGain = context.createGain();
-        masterGain.gain.setValueAtTime(0.24, now);
-        masterGain.connect(context.destination);
+        masterGain.gain.setValueAtTime(0.32, now);
+        const compressor = context.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-8, now);
+        compressor.knee.setValueAtTime(8, now);
+        compressor.ratio.setValueAtTime(12, now);
+        compressor.attack.setValueAtTime(0.003, now);
+        compressor.release.setValueAtTime(0.2, now);
+        masterGain.connect(compressor);
+        compressor.connect(context.destination);
 
         const noiseBuffer = context.createBuffer(1, context.sampleRate * duration, context.sampleRate);
         const noiseData = noiseBuffer.getChannelData(0);
@@ -30,33 +37,38 @@ async function playExplosionSound() {
             noiseData[index] = Math.random() * 2 - 1;
         }
 
-        const noise = context.createBufferSource();
-        noise.buffer = noiseBuffer;
-        const lowPass = context.createBiquadFilter();
-        lowPass.type = "lowpass";
-        lowPass.frequency.setValueAtTime(1100, now);
-        lowPass.frequency.exponentialRampToValueAtTime(100, now + duration);
-        const noiseEnvelope = context.createGain();
-        noiseEnvelope.gain.setValueAtTime(0.8, now);
-        noiseEnvelope.gain.exponentialRampToValueAtTime(0.01, now + duration);
-        noise.connect(lowPass);
-        lowPass.connect(noiseEnvelope);
-        noiseEnvelope.connect(masterGain);
+        [0, 0.22, 0.46, 0.7].forEach((delay, index) => {
+            const startTime = now + delay;
+            const pitch = [1, 0.82, 1.12, 0.74][index];
+            const noise = context.createBufferSource();
+            noise.buffer = noiseBuffer;
 
-        const rumble = context.createOscillator();
-        rumble.type = "sine";
-        rumble.frequency.setValueAtTime(95, now);
-        rumble.frequency.exponentialRampToValueAtTime(38, now + duration);
-        const rumbleEnvelope = context.createGain();
-        rumbleEnvelope.gain.setValueAtTime(0.65, now);
-        rumbleEnvelope.gain.exponentialRampToValueAtTime(0.01, now + duration);
-        rumble.connect(rumbleEnvelope);
-        rumbleEnvelope.connect(masterGain);
+            const lowPass = context.createBiquadFilter();
+            lowPass.type = "lowpass";
+            lowPass.frequency.setValueAtTime(1500, startTime);
+            lowPass.frequency.exponentialRampToValueAtTime(120, startTime + duration);
+            const noiseEnvelope = context.createGain();
+            noiseEnvelope.gain.setValueAtTime(0.9, startTime);
+            noiseEnvelope.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+            noise.connect(lowPass);
+            lowPass.connect(noiseEnvelope);
+            noiseEnvelope.connect(masterGain);
 
-        noise.start(now);
-        rumble.start(now);
-        noise.stop(now + duration);
-        rumble.stop(now + duration);
+            const rumble = context.createOscillator();
+            rumble.type = "sine";
+            rumble.frequency.setValueAtTime(110 * pitch, startTime);
+            rumble.frequency.exponentialRampToValueAtTime(40 * pitch, startTime + duration);
+            const rumbleEnvelope = context.createGain();
+            rumbleEnvelope.gain.setValueAtTime(0.7, startTime);
+            rumbleEnvelope.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+            rumble.connect(rumbleEnvelope);
+            rumbleEnvelope.connect(masterGain);
+
+            noise.start(startTime);
+            rumble.start(startTime);
+            noise.stop(startTime + duration);
+            rumble.stop(startTime + duration);
+        });
     } catch (error) {
         selfDestructButton.title = `Explosion sound could not play: ${error.message}`;
     }
@@ -68,7 +80,7 @@ function triggerPageExplosion() {
     explosionInProgress = true;
     selfDestructButton.disabled = true;
     selfDestructButton.textContent = "Rebuilding...";
-    selfDestructButton.title = "Playing a short explosion sound at a capped volume.";
+    selfDestructButton.title = "Playing four layered explosion booms at a capped volume.";
     playExplosionSound();
     document.body.classList.add("self-destruct-active");
 
