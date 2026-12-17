@@ -1001,6 +1001,10 @@ p {
     font-weight: 700;
 }
 
+.tic-tac-toe-audio-status:empty {
+    display: none;
+}
+
 .weather-status {
     min-height: 1.65em;
     margin: 12px 0;

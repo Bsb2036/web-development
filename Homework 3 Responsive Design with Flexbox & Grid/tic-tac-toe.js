@@ -1,6 +1,9 @@
 const boardElement = document.querySelector("#tic-tac-toe-board");
 const statusElement = document.querySelector("#tic-tac-toe-status");
+const audioStatusElement = document.querySelector("#tic-tac-toe-audio-status");
+const startElement = document.querySelector("#tic-tac-toe-start");
 const resetElement = document.querySelector("#tic-tac-toe-reset");
+const startAudioUrl = new URL("tic-tac-toe-start.mp3", document.currentScript.src);
 const cells = boardElement ? [...boardElement.querySelectorAll(".tic-tac-toe-cell")] : [];
 
 const winningLines = [
@@ -15,9 +18,11 @@ const winningLines = [
 ];
 
 let board = Array(9).fill("");
+let gameStarted = false;
 let gameOver = false;
 let computerThinking = false;
 let gameId = 0;
+let startAudio = null;
 
 function getResult(state) {
     for (const line of winningLines) {
@@ -30,13 +35,32 @@ function getResult(state) {
 }
 
 function render() {
+    startElement.hidden = gameStarted;
+    resetElement.hidden = !gameStarted;
     cells.forEach((cell, index) => {
         cell.textContent = board[index];
-        cell.disabled = Boolean(board[index]) || gameOver || computerThinking;
+        cell.disabled = !gameStarted || Boolean(board[index]) || gameOver || computerThinking;
         cell.classList.remove("is-winner");
         cell.classList.toggle("mark-x", board[index] === "X");
         cell.classList.toggle("mark-o", board[index] === "O");
         cell.setAttribute("aria-label", board[index] ? `Square ${index + 1}: ${board[index]}` : `Square ${index + 1}: empty`);
+    });
+}
+
+function playStartAudio() {
+    if (!startAudio) {
+        startAudio = new Audio(startAudioUrl.href);
+        startAudio.preload = "none";
+    }
+
+    if (!startAudio.paused) {
+        startAudio.pause();
+    }
+    startAudio.currentTime = 0;
+    startAudio.volume = 0.5;
+    audioStatusElement.textContent = "";
+    startAudio.play().catch((error) => {
+        audioStatusElement.textContent = `Start sound could not play: ${error.message}`;
     });
 }
 
@@ -103,14 +127,16 @@ function findComputerMove() {
     return move;
 }
 
-function resetGame() {
+function startGame() {
     gameId += 1;
     board = Array(9).fill("");
+    gameStarted = true;
     gameOver = false;
     computerThinking = false;
     statusElement.textContent = "Your turn.";
     render();
     cells[0].focus();
+    playStartAudio();
 }
 
 cells.forEach((cell) => {
@@ -149,8 +175,12 @@ cells.forEach((cell) => {
     });
 });
 
+if (startElement) {
+    startElement.addEventListener("click", startGame);
+}
+
 if (resetElement) {
-    resetElement.addEventListener("click", resetGame);
+    resetElement.addEventListener("click", startGame);
 }
 
 if (boardElement) {

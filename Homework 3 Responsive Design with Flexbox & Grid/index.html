@@ -72,6 +72,7 @@
                 <p class="eyebrow">PLAY A GAME</p>
                 <h2 id="tic-tac-toe-title">Tic-Tac-Toe</h2>
                 <p>You are <strong>X</strong>. The computer is <strong>O</strong>.</p>
+                <button class="weather-button" id="tic-tac-toe-start" type="button">Start game</button>
                 <div class="tic-tac-toe-board" id="tic-tac-toe-board" role="grid" aria-label="Tic-tac-toe board">
                     <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="0" aria-label="Top left"></button>
                     <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="1" aria-label="Top center"></button>
@@ -83,8 +84,9 @@
                     <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="7" aria-label="Bottom center"></button>
                     <button class="tic-tac-toe-cell" type="button" role="gridcell" data-index="8" aria-label="Bottom right"></button>
                 </div>
-                <p class="tic-tac-toe-status" id="tic-tac-toe-status" role="status" aria-live="polite">Your turn.</p>
-                <button class="weather-button" id="tic-tac-toe-reset" type="button">New game</button>
+                <p class="tic-tac-toe-status" id="tic-tac-toe-status" role="status" aria-live="polite">Press Start game to begin.</p>
+                <p id="tic-tac-toe-audio-status" role="status" aria-live="polite"></p>
+                <button class="weather-button" id="tic-tac-toe-reset" type="button" hidden>New game</button>
             </section>
 
             <section class="content-card wide-card video-comments-card" aria-labelledby="video-comments-title">
@@ -197,7 +199,7 @@
     <script src="local-weather.js" defer></script>
     <script src="local-news.js?v=google-news-link" defer></script>
     <script src="background-color.js?v=4664ba4" defer></script>
-    <script src="tic-tac-toe.js" defer></script>
+    <script src="tic-tac-toe.js?v=2" defer></script>
     <script src="self-destruct.js?v=4" defer></script>
 </body>
 </html>
