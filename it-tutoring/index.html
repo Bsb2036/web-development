@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2c">
+    <meta name="description" content="Learn IT fundamentals, web development, Google Sheets, and C++ with practical lessons and quizzes.">
+    <title>Bytewise — learn tech by doing</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="Bytewise home"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> bytewise<span class="brand-period">.</span></a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#learn">My learning</a>
+        <a href="#tracks">Explore tracks</a>
+      </nav>
+      <div class="streak-pill" aria-label="Your learning progress"><span aria-hidden="true">✦</span> <span id="streak-label">Your first lesson awaits</span></div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> YOUR FRIENDLY IT LEARNING SPACE</p>
+          <h1>Big tech skills.<br><span>One small lesson</span> at a time.</h1>
+          <p class="hero-intro">Start with the basics, build something real, and see what sticks. No experience needed—just a little curiosity.</p>
+          <a class="button button-primary" href="#learn">Pick up where I left off <span aria-hidden="true">↓</span></a>
+          <div class="social-proof"><div class="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span></div><span>Learn at your pace. Progress stays on this device.</span></div>
+        </div>
+        <div class="hero-art" aria-label="A playful illustration of a laptop and code">
+          <div class="art-spark spark-one">✳</div>
+          <div class="art-spark spark-two">✦</div>
+          <div class="code-window">
+            <div class="window-bar"><span></span><span></span><span></span><b>hello-world.cpp</b></div>
+            <div class="code-lines"><span><i>01</i> <em>#include</em> &lt;iostream&gt;</span><span><i>02</i></span><span><i>03</i> <em>int</em> main() {</span><span><i>04</i> &nbsp; std::cout &lt;&lt; <strong>"hello, you!"</strong>;</span><span><i>05</i> &nbsp; <em>return</em> 0;</span><span><i>06</i> }</span><span class="cursor-line"><i>07</i> <b>▌</b></span></div>
+          </div>
+          <div class="art-note"><span>✿</span><div><b>Curiosity looks good on you.</b><small>Let's make something click.</small></div></div>
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        </div>
+        <div class="hero-bottom"><span>LEARN A LITTLE. BUILD A LOT.</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
+      </section>
+
+      <section class="learning-section section-wrap" id="learn">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR LEARNING DESK</p><h2>Make today a <span>learning day.</span></h2></div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search lessons</span><input id="lesson-search" type="search" placeholder="Find a lesson..." autocomplete="off"></label>
+        </div>
+        <div class="learning-layout">
+          <aside class="track-sidebar" aria-label="Learning tracks">
+            <p class="sidebar-label">YOUR TRACKS</p>
+            <div id="track-list" class="track-list"></div>
+            <div class="sidebar-tip"><span aria-hidden="true">✦</span><p><b>Little and often</b><br>One lesson a day adds up to a lot.</p></div>
+          </aside>
+          <div class="lesson-area">
+            <div class="track-overview" id="track-overview"></div>
+            <div class="lesson-layout">
+              <div id="lesson-list" class="lesson-list" aria-label="Lessons in this track"></div>
+              <article id="lesson-content" class="lesson-content" aria-live="polite"></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tracks-section section-wrap" id="tracks">
+        <div class="section-heading"><div><p class="eyebrow">FOUR WAYS TO GET STARTED</p><h2>Find your <span>next thing.</span></h2></div><p class="section-note">Every expert started as a beginner. Pick a path that feels interesting.</p></div>
+        <div class="track-cards" id="track-cards"></div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="wordmark" href="#home"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> bytewise<span class="brand-period">.</span></a><p>Made for curious minds. Keep going—you've got this.</p><a href="#home">Back to top ↑</a></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
